@@ -1,0 +1,148 @@
+
+/* Global layout */
+.stApp {
+    background-color: #F6F8FC;
+}
+
+.block-container {
+    max-width: 1200px;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* Hide default Streamlit elements */
+#MainMenu {
+    visibility: hidden;
+}
+
+footer {
+    visibility: hidden;
+}
+
+/* Navigation header */
+.navbar {
+    background: #101B32;
+    color: white;
+    padding: 22px 28px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+}
+
+.brand-name {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.brand-subtitle {
+    font-size: 13px;
+    color: #A5B4FC;
+}
+
+/* Homepage hero */
+.hero {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.hero-tag {
+    color: #4F46E5;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    color: #101B32;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.2;
+}
+
+.hero p {
+    color: #64748B;
+    font-size: 17px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.accent {
+    color: #4F46E5;
+}
+
+/* Portal cards */
+.portal-card {
+    background: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 30px;
+    min-height: 230px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+.portal-card h2 {
+    color: #172033;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.portal-card p {
+    color: #64748B;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.portal-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+/* Buttons */
+.stButton > button {
+    border-radius: 10px;
+    min-height: 46px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.stButton > button[kind="primary"] {
+    background-color: #4F46E5;
+    color: white;
+    border: none;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background-color: #4338CA;
+}
+
+/* Dashboard metric cards */
+[data-testid="stMetric"] {
+    background-color: white;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+/* Page header */
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    color: #101B32;
+    font-size: 34px;
+    font-weight: 750;
+}
+
+.page-header p {
+    color: #64748B;
+}
+
+/* Footer */
+.custom-footer {
+    text-align: center;
+    color: #94A3B8;
+    font-size: 13px;
+    padding: 35px 0 10px;
+}

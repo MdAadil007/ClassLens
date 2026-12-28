@@ -1,0 +1,27 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# API keys and secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# IDE settings
+.vscode/
+
+# AI model weights
+*.pt
+*.pth
+*.onnx
+
+# Local data and databases
+data/
+uploads/
+*.db
+*.sqlite3
