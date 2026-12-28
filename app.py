@@ -8,6 +8,10 @@ from screens.student import student_screen
 from screens.teacher import teacher_screen
 
 
+# =========================
+# PAGE CONFIGURATION
+# =========================
+
 st.set_page_config(
     page_title="ClassLens",
     page_icon="🎓",
@@ -16,17 +20,19 @@ st.set_page_config(
 )
 
 
-# Load CSS
+# =========================
+# LOAD GLOBAL CSS
+# =========================
+
 css_path = Path(__file__).parent / "assets" / "style.css"
 
-with open(css_path, encoding="utf-8") as file:
-    st.markdown(
-        f"<style>{file.read()}</style>",
-        unsafe_allow_html=True
-    )
+st.html(css_path)
 
 
-# Initialize session state
+# =========================
+# SESSION STATE
+# =========================
+
 if "page" not in st.session_state:
     st.session_state.page = "home"
 
@@ -34,47 +40,81 @@ if "role" not in st.session_state:
     st.session_state.role = None
 
 
-# Navigation
+# =========================
+# NAVIGATION FUNCTION
+# =========================
+
 def navigate(page, role=None):
 
     st.session_state.page = page
 
-    if role is not None:
+    if page == "home":
+        st.session_state.role = None
+
+    elif role is not None:
         st.session_state.role = role
 
     st.rerun()
 
 
-# Common navigation header
-st.markdown("""
+# =========================
+# GLOBAL HEADER
+# =========================
+
+st.html("""
     <div class="navbar">
-        <div class="brand-name">◈ ClassLens</div>
-        <div class="brand-subtitle">
-            Intelligent Attendance Management
+
+        <div class="brand-name">
+
+            <span class="brand-icon">◈</span>
+            ClassLens
+
         </div>
+
+        <div class="brand-subtitle">
+            Intelligent Academic Management
+        </div>
+
     </div>
-""", unsafe_allow_html=True)
+""")
 
 
-# Screen routing
+# =========================
+# PAGE ROUTING
+# =========================
+
 page = st.session_state.page
 
 if page == "home":
+
     home_screen(navigate)
 
 elif page == "login":
+
     login_screen(navigate)
 
 elif page == "student":
+
     student_screen(navigate)
 
 elif page == "teacher":
+
     teacher_screen(navigate)
 
+else:
 
-# Common footer
-st.markdown("""
+    navigate("home")
+
+
+# =========================
+# GLOBAL FOOTER
+# =========================
+
+st.html("""
     <div class="custom-footer">
-        ClassLens • Academic Management Made Simple
+
+        © 2026 ClassLens &nbsp; · &nbsp;
+        Academic Management, Reimagined.
+
     </div>
-""", unsafe_allow_html=True)
+""")
