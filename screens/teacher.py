@@ -3,7 +3,16 @@ import streamlit as st
 
 
 def teacher_screen(navigate):
+    
+    if not st.session_state.get("authenticated"):
+        navigate("login", "teacher")
+        return
 
+    if st.session_state.get("auth_role") != "teacher":
+        navigate("login", "teacher")
+        return
+
+    user = st.session_state.user
     with st.sidebar:
 
         st.title("ClassLens")
@@ -24,17 +33,19 @@ def teacher_screen(navigate):
 
         st.divider()
 
-        if st.button(
-            "Exit Portal",
-            use_container_width=True
-        ):
-            navigate("home")
+    if st.button("Logout", use_container_width=True):
+
+        st.session_state.user = None
+        st.session_state.authenticated = False
+        st.session_state.auth_role = None
+
+        navigate("home")
 
     st.caption("TEACHER WORKSPACE / " + menu.upper())
 
     if menu == "Overview":
 
-        st.title("Welcome, Teacher 👋")
+        st.title(f"Welcome, {user['name']} 👋")
         st.write(
             "Manage your classrooms from a single workspace."
         )

@@ -1,13 +1,16 @@
 
 import streamlit as st
 
+from services.auth import login_student, login_teacher
+
 
 def login_screen(navigate):
 
-    role = st.session_state.role
+    role = st.session_state.get("role")
 
     if role not in ["student", "teacher"]:
         navigate("home")
+        return
 
     left, center, right = st.columns([1, 1.7, 1])
 
@@ -20,45 +23,57 @@ def login_screen(navigate):
 
             if role == "student":
                 st.title("🎓 Student Login")
+
             else:
                 st.title("👨‍🏫 Teacher Login")
 
-            st.caption(
-                "Welcome to your ClassLens workspace."
-            )
+            st.caption("Welcome back to ClassLens.")
 
             st.divider()
 
-            st.text_input(
-                "Institutional Email",
-                placeholder="name@university.edu",
-                disabled=True
-            )
+            with st.form("login_form"):
 
-            st.text_input(
-                "Password",
-                placeholder="Enter your password",
-                type="password",
-                disabled=True
-            )
+                username = st.text_input("Username")
 
-            st.checkbox(
-                "Remember me",
-                disabled=True
-            )
+                password = st.text_input(
+                    "Password",
+                    type="password"
+                )
 
-            st.info(
-                "Authentication will be enabled "
-                "in a later development phase."
-            )
+                login = st.form_submit_button(
+                    "Login →",
+                    type="primary",
+                    use_container_width=True
+                )
 
-            if st.button(
-                "Preview Dashboard →",
-                type="primary",
-                use_container_width=True
-            ):
-                navigate(role)
+            if login:
 
-            st.caption(
-                "This is a frontend demonstration."
-            )
+                if role == "student":
+
+                    success, message, user = login_student(
+                        username, password
+                    )
+
+                else:
+
+                    success, message, user = login_teacher(
+                        username, password
+                    )
+
+                if success:
+
+                    st.session_state.user = user
+                    st.session_state.authenticated = True
+                    st.session_state.auth_role = role
+
+                    navigate(role)
+
+                else:
+
+                    st.error(message)
+
+            st.divider()
+
+            if st.button("Don't have an account? Sign Up"):
+
+                navigate("signup", role)
